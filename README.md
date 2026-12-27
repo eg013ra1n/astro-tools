@@ -65,3 +65,7 @@ With JavaScript, a click on an internal link swaps only the text while the map a
 The site works only at the root of a domain. It will look broken at `eg013ra1n.github.io/astro-tools/` before the domain is connected.
 
 GitHub turns off scheduled workflows in a public repository after 60 days without activity. If versions stop updating, turn the Site and Links workflows on again in the Actions tab.
+
+## License
+
+The code is under the [MIT license](LICENSE). The texts in `tools/` and the pictures of the galaxies are under [CC BY 4.0](tools/LICENSE): use them freely and name this atlas as the source. Names, logos and screenshots of the tools belong to their owners.

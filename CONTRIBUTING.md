@@ -90,6 +90,7 @@ Choose what people look for by name, and skip menus and settings. Name a categor
 - Do not write the version by hand. Set `repo` and it updates daily.
 - Do not delete software that is no longer developed. Set `status: discontinued` and name a replacement in `alternatives`.
 - Use logos and screenshots only if their license or author allows it.
+- Your text is published under [CC BY 4.0](tools/LICENSE) and your code under the [MIT license](LICENSE). Send only what you wrote yourself.
 
 ## A new category
 
