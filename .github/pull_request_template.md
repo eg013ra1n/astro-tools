@@ -1,0 +1,2 @@
+- [ ] Links go to the author's own site or repository, not to a download portal
+- [ ] I checked price, license and systems on the official site and set `verified` to today

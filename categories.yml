@@ -1,0 +1,47 @@
+# One entry per galaxy on the map. Order here is the order everywhere on the site.
+# groups: constellations inside the galaxy. Every tool names one of them in `group`.
+# galaxy: how it is drawn. The picture is painted by a script: after a change here run `npm run galaxies` in site/.
+#   type        grand-design (two long arms) | multi-arm | flocculent (many short pieces of arm) | barred |
+#               dusty (tight arms, large bulge, dark lanes) | ring | elliptical
+#   x, y        centre on the map, 0 to 1
+#   size        radius as a share of the map height
+#   tilt        1 is face-on, 0.05 is edge-on
+#   angle       rotation in radians
+#   color       RGB tint of the young stars
+#   companions  optional, 0 to 3 small neighbours
+#   seed        optional whole number: change it to get another galaxy of the same type
+plan:
+  name: Plan
+  about: Choose a target and the right night
+  groups: { planetariums: Planetariums, framing: Framing, weather: Weather }
+  galaxy: { type: grand-design, x: 0.13, y: 0.27, size: 0.20, tilt: 0.8, angle: -0.5, color: [150, 190, 255], companions: 1 }
+capture:
+  name: Capture
+  about: Run the camera, mount and focuser
+  groups: { deep-sky: Deep sky, planetary: Planetary, drivers: Drivers }
+  galaxy: { type: multi-arm, x: 0.40, y: 0.33, size: 0.30, tilt: 0.95, angle: 0.35, color: [140, 185, 255] }
+guide:
+  name: Guide
+  about: Keep long exposures on target
+  groups: { autoguiding: Autoguiding }
+  galaxy: { type: ring, x: 0.635, y: 0.19, size: 0.13, tilt: 0.97, angle: 0, color: [140, 205, 255] }
+solve:
+  name: Solve
+  about: Find out where the telescope points
+  groups: { plate-solvers: Plate solvers }
+  galaxy: { type: dusty, x: 0.87, y: 0.25, size: 0.19, tilt: 0.06, angle: -0.45, color: [170, 190, 255] }
+organize:
+  name: Organize
+  about: Sort and inspect your frames
+  groups: { library: Library and viewers }
+  galaxy: { type: elliptical, x: 0.17, y: 0.74, size: 0.17, tilt: 0.8, angle: 0.4, color: [255, 205, 150] }
+stack:
+  name: Stack
+  about: Turn many frames into one
+  groups: { deep-sky: Deep sky, planetary: Planetary }
+  galaxy: { type: barred, x: 0.55, y: 0.74, size: 0.23, tilt: 0.78, angle: -0.25, color: [165, 200, 255] }
+process:
+  name: Process
+  about: Bring the picture out of the data
+  groups: { suites: Suites, neural-networks: Neural networks }
+  galaxy: { type: dusty, x: 0.84, y: 0.70, size: 0.26, tilt: 0.33, angle: 0.6, color: [160, 185, 255], companions: 3 }

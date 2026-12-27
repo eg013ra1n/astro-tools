@@ -1,0 +1,87 @@
+---
+// The page of a tool, built from its Markdown file.
+import { Image } from 'astro:assets';
+import { render } from 'astro:content';
+import type { loadCatalog } from '../lib/catalog';
+import { PLATFORM_NAMES, PRICE_NAMES, REPO, STATUS_NAMES } from '../lib/catalog';
+import { slug } from '../lib/galaxy';
+import Path from './Path.astro';
+import Plugs from './Plugs.astro';
+import When from './When.astro';
+type Catalog = Awaited<ReturnType<typeof loadCatalog>>;
+interface Props { catalog: Catalog; tool: Catalog['tools'][number] }
+const { catalog: { tools, categories, tagNames, releases }, tool } = Astro.props;
+const t = tool.data, byId = new Map(tools.map((x) => [x.id, x])), cat = categories.find((c) => c.id === t.category)!, release = releases[tool.id];
+const { Content } = await render(tool);
+const buttons = ([
+  ['Download', t.links.download], ['Documentation', t.links.docs], ['Source code', t.links.source], ['Website', t.links.website], ['Forum', t.links.forum],
+] as [string, string | undefined][]).filter(([, href], i, all) => href && all.findIndex(([, h]) => h === href) === i) as [string, string][];
+const groups = t.modules.filter((m) => m.modules), single = t.modules.filter((m) => !m.modules);
+const inGroups = groups.reduce((n, g) => n + g.modules!.length, 0), many = (n: number, word: string) => `${n} ${word}${n === 1 ? '' : 's'}`;
+const heading = groups.length ? `${many(inGroups, 'plug-in')} in ${many(groups.length, 'group')}` : many(single.length, 'plug-in');
+const same = tools.filter((x) => x.id !== tool.id && x.data.category === t.category && x.data.group === t.group && !t.alternatives.includes(x.id)).map((x) => x.id);
+const related = ([['Similar tools', t.alternatives], ['Works well with', t.works_with], [`Also in ${cat.data.groups[t.group]}`, same]] as [string, string[]][]).filter(([, l]) => l.length);
+---
+<Path steps={[[cat.data.name, `/${cat.id}/`]]} />
+<div data-pagefind-body data-pagefind-meta={`id:${tool.id}`}>
+  <div class="name">
+    {t.logo && <Image src={t.logo} alt="" width={72} height={72} />}
+    <h1 tabindex="-1">{t.name}</h1>
+  </div>
+  <p class="lead">{t.summary}</p>
+  {STATUS_NAMES[t.status] && <p class="warn">{STATUS_NAMES[t.status]}</p>}
+  <div class="go" data-pagefind-ignore>{buttons.map(([label, href]) => <a href={href}>{label}</a>)}</div>
+  <div class="two">
+    <div>
+      <div class="text"><Content /></div>
+      {t.screenshots.map((s) => <Image class="shot" src={s.src} alt={s.alt} widths={[640, 960, 1440]} sizes="(max-width: 899px) 100vw, 600px" />)}
+      {t.features.length > 0 && (
+        <section>
+          <h2>What it does</h2>
+          <ul class="does">
+            {t.features.map((f) => (
+              <li><b>{f.url ? <a href={f.url}>{f.name}</a> : f.name}</b> <span>{f.about}</span>{f.tool && <a href={`/${f.tool}/`}>{byId.get(f.tool)!.data.name} in the atlas</a>}</li>
+            ))}
+          </ul>
+        </section>
+      )}
+      {single.length > 0 && (
+        <section>
+          <h2>{groups.length ? 'Plug-ins on their own' : heading}</h2>
+          <Plugs list={single} tool={t.name} names={byId} />
+        </section>
+      )}
+    </div>
+    <aside>
+      <dl>
+        {release && <><dt>Version</dt><dd><a href={release.url}>{release.version}</a>, <When date={release.date} /></dd></>}
+        <dt>Runs on</dt><dd>{t.platforms.map((p) => PLATFORM_NAMES[p]).join(', ')}</dd>
+        {(t.price_note || t.pricing) && <><dt>Price</dt><dd>{t.pricing && PRICE_NAMES[t.pricing]}{t.price_note && <small>{t.price_note}</small>}</dd></>}
+        {t.license && <><dt>License</dt><dd>{t.license}</dd></>}
+        {t.tags.length > 0 && <><dt>Made for</dt><dd data-pagefind-ignore>{t.tags.map((g, i) => <>{i > 0 && ', '}<a href={`/?q=${encodeURIComponent(tagNames.get(g)!.toLowerCase())}`}>{tagNames.get(g)}</a></>)}</dd></>}
+        <dt>Checked</dt><dd>{t.verified ? <When date={t.verified} /> : 'Details not confirmed yet'}</dd>
+      </dl>
+      {t.videos.length > 0 && <section><h2>Videos</h2><ul class="links">{t.videos.map((v) => <li><a href={v.url}>{v.title}</a></li>)}</ul></section>}
+      {related.map(([title, ids]) => (
+        <section data-pagefind-ignore>
+          <h2>{title}</h2>
+          <ul class="links">{ids.map((id) => <li><a href={`/${id}/`} data-tool={id}>{byId.get(id)!.data.name}</a> <small>{byId.get(id)!.data.summary}</small></li>)}</ul>
+        </section>
+      ))}
+      <p class="edit" data-pagefind-ignore><a href={`${REPO}/edit/main/tools/${tool.id}/index.md`}>Edit this page on GitHub</a></p>
+    </aside>
+  </div>
+  {groups.length > 0 && (
+    <section>
+      <h2>{heading}</h2>
+      <div class="plugs">
+        {groups.map((g) => (
+          <section>
+            <h3><a href={`/${tool.id}/${slug(g.name)}/`}>{g.name}</a></h3>
+            <ul>{g.modules!.map((m) => <li><a href={`/${tool.id}/${slug(g.name)}/#${slug(m.name)}`}><b>{m.name}</b> <small>{m.about}</small></a></li>)}</ul>
+          </section>
+        ))}
+      </div>
+    </section>
+  )}
+</div>

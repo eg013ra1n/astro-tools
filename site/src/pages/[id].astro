@@ -1,0 +1,24 @@
+---
+import Galaxy from '../components/Galaxy.astro';
+import Tool from '../components/Tool.astro';
+import Shell from '../layouts/Shell.astro';
+import { loadCatalog } from '../lib/catalog';
+
+export async function getStaticPaths() {
+  const { tools, categories } = await loadCatalog();
+  return [...categories, ...tools].map(({ id }) => ({ params: { id } }));
+}
+const { id } = Astro.params;
+const catalog = await loadCatalog();
+const category = catalog.categories.find((c) => c.id === id), tool = catalog.tools.find((t) => t.id === id);
+---
+{category && (
+  <Shell title={`${category.data.name} · Atlas of astronomy software`} description={`Astronomy software for one job: ${category.data.about}.`} view="galaxy" category={category.id}>
+    <Galaxy {catalog} {category} />
+  </Shell>
+)}
+{tool && (
+  <Shell title={`${tool.data.name} · Atlas of astronomy software`} description={tool.data.summary} view="tool" category={tool.data.category} tool={tool.id}>
+    <Tool {catalog} {tool} />
+  </Shell>
+)}

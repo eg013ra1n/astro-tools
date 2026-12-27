@@ -1,0 +1,23 @@
+---
+// Plug-ins one under another. The one that the address names after # is the chosen one.
+import type { loadCatalog } from '../lib/catalog';
+import { slug } from '../lib/galaxy';
+type Tool = Awaited<ReturnType<typeof loadCatalog>>['tools'][number];
+interface Props { list: { name: string; about: string; kind?: string; url?: string; tool?: string }[]; tool: string; names: Map<string, Tool> }
+const { list, tool, names } = Astro.props;
+const extra = list.filter((m) => m.kind === 'add-on').length, mixed = extra > 0 && extra < list.length;
+const note = mixed ? '' : extra ? `You install ${list.length > 1 ? 'these' : 'this'} separately.` : `${list.length > 1 ? 'These come' : 'This comes'} with ${tool}.`;
+---
+{note && <p class="note">{note}</p>}
+<ul class="set">
+  {list.map((m) => (
+    <li id={slug(m.name)}>
+      <b><a href={`#${slug(m.name)}`}>{m.name}</a></b>
+      <span>{m.about}{mixed && <small>{m.kind === 'add-on' ? 'Installed separately' : `Comes with ${tool}`}</small>}</span>
+      <span class="out">
+        {m.url && <a href={m.url} aria-label={`Open the page of ${m.name}`}>Open its page</a>}
+        {m.tool && <a href={`/${m.tool}/`} data-tool={m.tool}>{names.get(m.tool)!.data.name} in the atlas</a>}
+      </span>
+    </li>
+  ))}
+</ul>

@@ -1,0 +1,39 @@
+---
+// The page of a category: its tools in one table.
+import type { loadCatalog } from '../lib/catalog';
+import { PLATFORM_NAMES, STATUS_NAMES } from '../lib/catalog';
+import { toolsIn } from '../lib/atlas';
+import Path from './Path.astro';
+import When from './When.astro';
+type Catalog = Awaited<ReturnType<typeof loadCatalog>>;
+interface Props { catalog: Catalog; category: Catalog['categories'][number] }
+const { catalog: { tools, categories, releases }, category: c } = Astro.props;
+const PRICE = { free: 'Free', freemium: 'Free or paid', paid: 'Paid' };
+const own = toolsIn(tools, c), guests = tools.filter((t) => t.data.category !== c.id && t.data.also.includes(c.id));
+const rows: [title: string, list: typeof tools][] = [
+  ...Object.entries(c.data.groups).map(([id, name]) => [name, own.filter((t) => t.data.group === id)] as [string, typeof tools]),
+  ['From other galaxies, useful here too', guests] as [string, typeof tools],
+].filter(([, list]) => list.length);
+const plugIns = (t: (typeof tools)[number]) => t.data.modules.reduce((n, m) => n + (m.modules?.length ?? 1), 0);
+---
+<Path steps={[]} />
+<h1 tabindex="-1">{c.data.name}</h1>
+<p class="lead">{c.data.about}</p>
+<p class="count" hidden></p>
+<table>
+  <thead><tr><th scope="col">Tool</th><th scope="col">What it is for</th><th scope="col">Runs on</th><th scope="col">Price</th><th scope="col">Latest version</th></tr></thead>
+  {rows.map(([title, list]) => (
+    <tbody>
+      <tr class="group"><th scope="rowgroup" colspan="5">{title}</th></tr>
+      {list.map((t) => (
+        <tr data-tool={t.id}>
+          <th scope="row"><a href={`/${t.id}/`}>{t.data.name}</a>{list === guests && <small>{categories.find((x) => x.id === t.data.category)!.data.name}</small>}</th>
+          <td>{t.data.summary}{plugIns(t) > 0 && <small>{plugIns(t)} {plugIns(t) === 1 ? 'plug-in' : 'plug-ins'}</small>}{STATUS_NAMES[t.data.status] && <span class="warn">{STATUS_NAMES[t.data.status]}</span>}</td>
+          <td>{t.data.platforms.map((p) => PLATFORM_NAMES[p]).join(', ')}</td>
+          <td>{t.data.pricing && PRICE[t.data.pricing]}</td>
+          <td>{releases[t.id] && <>{releases[t.id].version}<small><When date={releases[t.id].date} /></small></>}</td>
+        </tr>
+      ))}
+    </tbody>
+  ))}
+</table>

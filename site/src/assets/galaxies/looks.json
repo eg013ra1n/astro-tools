@@ -1,0 +1,98 @@
+{
+  "version": 1,
+  "looks": {
+    "plan": {
+      "type": "grand-design",
+      "x": 0.13,
+      "y": 0.27,
+      "size": 0.2,
+      "tilt": 0.8,
+      "angle": -0.5,
+      "color": [
+        150,
+        190,
+        255
+      ],
+      "companions": 1
+    },
+    "capture": {
+      "type": "multi-arm",
+      "x": 0.4,
+      "y": 0.33,
+      "size": 0.3,
+      "tilt": 0.95,
+      "angle": 0.35,
+      "color": [
+        140,
+        185,
+        255
+      ]
+    },
+    "guide": {
+      "type": "ring",
+      "x": 0.635,
+      "y": 0.19,
+      "size": 0.13,
+      "tilt": 0.97,
+      "angle": 0,
+      "color": [
+        140,
+        205,
+        255
+      ]
+    },
+    "solve": {
+      "type": "dusty",
+      "x": 0.87,
+      "y": 0.25,
+      "size": 0.19,
+      "tilt": 0.06,
+      "angle": -0.45,
+      "color": [
+        170,
+        190,
+        255
+      ]
+    },
+    "organize": {
+      "type": "elliptical",
+      "x": 0.17,
+      "y": 0.74,
+      "size": 0.17,
+      "tilt": 0.8,
+      "angle": 0.4,
+      "color": [
+        255,
+        205,
+        150
+      ]
+    },
+    "stack": {
+      "type": "barred",
+      "x": 0.55,
+      "y": 0.74,
+      "size": 0.23,
+      "tilt": 0.78,
+      "angle": -0.25,
+      "color": [
+        165,
+        200,
+        255
+      ]
+    },
+    "process": {
+      "type": "dusty",
+      "x": 0.84,
+      "y": 0.7,
+      "size": 0.26,
+      "tilt": 0.33,
+      "angle": 0.6,
+      "color": [
+        160,
+        185,
+        255
+      ],
+      "companions": 3
+    }
+  }
+}

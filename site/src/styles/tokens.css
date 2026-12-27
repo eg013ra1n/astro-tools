@@ -1,0 +1,70 @@
+/* The colors of the atlas. One source: the page, the map canvas, the dial and the shader of the hole all read from here.
+   Names say the job, not the hue. Rules and measured contrast are in COLORS.md. */
+:root {
+  color-scheme: dark;
+
+  /* Dark: space, and the hull that is laid over it */
+  --space: #04060a;          /* the sky itself: page background, map background, halo around names on the map */
+  --hull: #0b0f15;           /* every surface you read on: header, reading panel, strip of new versions */
+  --hull-raised: #171d27;    /* a row or button under the pointer, secondary buttons, code */
+  --hull-pressed: #222a37;   /* the same while it is pressed */
+  --seam: #262e3a;           /* hairlines between rows and where hull meets space; decoration, never the only sign */
+  --edge: #68748a;           /* outlines that have to be seen: fields, secondary buttons, the status badge */
+
+  /* Text */
+  --ink: #ece8e1;            /* what you read */
+  --ink-soft: #aaa69e;       /* labels, notes, dates, placeholder */
+  --ink-off: #858991;        /* does not pass the filters that are on */
+  --ink-on-light: #0b0f15;   /* text on the main action */
+
+  /* The first action on a page: the only light-filled thing on a surface */
+  --action: #ece8e1;
+  --action-over: #ffffff;
+
+  /* Keyboard focus: a white ring with a dark gap, the same everywhere */
+  --focus: #ffffff;
+  --focus-gap: #04060a;
+
+  /* Heat, the light of the hole. It means one thing: this is where you are, this is what you chose. */
+  --chosen: #ff8c33;         /* lines: bar beside a chosen row, ring on the map, underline of an active search */
+  --chosen-fill: #ffcc7a;    /* a chosen name: pill on the dial, arc on an orbit, a filter that is on */
+  --chosen-ink: #2a1002;     /* text on that fill */
+  --chosen-surface: #2b1709; /* a chosen row: dark, so a whole row never becomes a lamp */
+  --chosen-glow: rgba(255, 140, 51, .7);
+
+  /* Names that lie on the disc of the hole */
+  --disc-ink: #fff3e4;
+  --disc-soft: #f3c9a2;      /* counts beside the names */
+  --disc-off: #c9a184;       /* filtered out */
+  --disc-halo: #140500;      /* dark edge that keeps the names clear of the streaks */
+  --disc-over: rgba(255, 243, 228, .16);
+
+  /* The ramp of the hole, dark to white-hot. Only the shader uses these four;
+     --hole-glow is --chosen-fill and the rim of the dial is --chosen. */
+  --hole-ember: #6b1204;
+  --hole-flame: #ff6614;
+  --hole-glow: var(--chosen-fill);
+  --hole-white: #fffaed;
+
+  /* The map */
+  --map-ink: #ffffff;        /* names of galaxies, stars, planets, moons */
+  --map-soft: #c5ccd4;       /* "10 tools" under a galaxy */
+  --map-line: #b9c6d0;       /* orbits and the lines between stars, always drawn faint */
+  --map-dust: #ffffff;       /* background stars */
+  --star-core: #ffffff;
+  --star: #f2f7ff;
+  --star-halo: rgba(170, 205, 255, .34);
+  --star-fade: rgba(130, 170, 255, 0);
+  --night-side: #070a10;     /* the dark side of planets and moons */
+
+  /* Meanings on the map. Each has a second sign besides color. */
+  --addon: #e9c35b;          /* gold moon, solid: installed separately */
+  --builtin: #86b8f2;        /* blue moon, hollow: ships with the program */
+
+  /* Planets. Variety only, no meaning; kept away from heat, gold and blue. Lit side, shaded side. */
+  --globe-1: #bfe9e0; --globe-1-shade: #4d8f92;
+  --globe-2: #d5c6f0; --globe-2-shade: #6d5a9c;
+  --globe-3: #ecc0cb; --globe-3-shade: #94566a;
+  --globe-4: #dbe3ae; --globe-4-shade: #73803f;
+  --globe-5: #d8d4ca; --globe-5-shade: #77736a;
+}

@@ -1,0 +1,23 @@
+---
+// A group of plug-ins of one tool: a planet and its moons.
+import Path from '../../components/Path.astro';
+import Plugs from '../../components/Plugs.astro';
+import Shell from '../../layouts/Shell.astro';
+import { loadCatalog } from '../../lib/catalog';
+import { slug } from '../../lib/galaxy';
+
+export async function getStaticPaths() {
+  const { tools } = await loadCatalog();
+  return tools.flatMap((t) => t.data.modules.filter((m) => m.modules).map((m) => ({ params: { tool: t.id, group: slug(m.name) } })));
+}
+const { tools, categories } = await loadCatalog();
+const tool = tools.find((t) => t.id === Astro.params.tool)!, group = tool.data.modules.find((m) => slug(m.name) === Astro.params.group)!;
+const category = categories.find((c) => c.id === tool.data.category)!;
+---
+<Shell title={`${group.name} for ${tool.data.name} · Atlas of astronomy software`} description={`${group.modules!.length} plug-ins for ${tool.data.name}. ${group.about}.`} view="group" category={category.id} tool={tool.id}>
+  <Path steps={[[category.data.name, `/${category.id}/`], [tool.data.name, `/${tool.id}/`]]} />
+  <h1 tabindex="-1">{group.name}</h1>
+  <p class="lead">{group.about}</p>
+  {group.url && <div class="go plain"><a href={group.url}>Open the collection</a></div>}
+  <Plugs list={group.modules!} tool={tool.data.name} names={new Map(tools.map((t) => [t.id, t]))} />
+</Shell>

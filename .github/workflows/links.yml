@@ -1,0 +1,38 @@
+name: Links
+
+on:
+  schedule:
+    - cron: '41 5 * * 1' # Mondays
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      TITLE: Broken links in the catalog
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - run: npm ci --ignore-scripts
+        working-directory: site
+      - name: Check links and report them in one issue
+        run: |
+          code=0
+          node scripts/check-links.mjs > report.md || code=$?
+          cat report.md
+          number=$(gh issue list --state open --search "in:title \"$TITLE\"" --json number --jq '.[0].number // empty')
+          if [ "$code" = 0 ]; then
+            if [ -n "$number" ]; then gh issue close "$number" --comment "All links work again."; fi
+            exit 0
+          fi
+          grep -q '^## Broken' report.md || exit "$code" # the script itself failed
+          if [ -n "$number" ]; then gh issue edit "$number" --body-file report.md
+          else gh issue create --title "$TITLE" --body-file report.md; fi

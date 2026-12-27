@@ -1,0 +1,62 @@
+{
+  "aladin-lite": {
+    "version": "3.9.5",
+    "date": "2026-12-03",
+    "url": "https://github.com/cds-astro/aladin-lite/releases/tag/v3.9.5"
+  },
+  "ascom": {
+    "version": "7.1.3",
+    "date": "2026-02-18",
+    "url": "https://github.com/ASCOMInitiative/ASCOMPlatform/releases/tag/v7.1.3"
+  },
+  "astrometry-net": {
+    "version": "0.97",
+    "date": "2024-12-02",
+    "url": "https://github.com/dstndstn/astrometry.net/releases/tag/0.97"
+  },
+  "deepskystacker": {
+    "version": "6.3.0",
+    "date": "2026-12-14",
+    "url": "https://github.com/deepskystacker/DSS/releases/tag/6.3.0"
+  },
+  "ds9": {
+    "version": "8.8.1",
+    "date": "2026-11-05",
+    "url": "https://github.com/SAOImageDS9/SAOImageDS9/releases/tag/v8.8.1"
+  },
+  "graxpert": {
+    "version": "3.0.2",
+    "date": "2024-05-03",
+    "url": "https://github.com/Steffenhir/GraXpert/releases/tag/3.0.2"
+  },
+  "indi": {
+    "version": "2.2.6.1",
+    "date": "2026-12-09",
+    "url": "https://github.com/indilib/indi/releases/tag/v2.2.6.1"
+  },
+  "nina": {
+    "version": "3.2",
+    "date": "2025-11-27",
+    "url": "https://github.com/isbeorn/nina/releases/tag/Version-3.2"
+  },
+  "phd2": {
+    "version": "2.6.14",
+    "date": "2025-12-10",
+    "url": "https://github.com/OpenPHDGuiding/phd2/releases/tag/v2.6.14"
+  },
+  "planetary-system-stacker": {
+    "version": "0.9.8",
+    "date": "2026-09-21",
+    "url": "https://github.com/Rolf-Hempel/PlanetarySystemStacker/releases/tag/V0.9.8"
+  },
+  "siril": {
+    "version": "1.4.6",
+    "date": "2026-12-17",
+    "url": "https://gitlab.com/free-astro/siril/-/releases/1.4.6"
+  },
+  "stellarium": {
+    "version": "26.3",
+    "date": "2026-09-28",
+    "url": "https://github.com/Stellarium/stellarium/releases/tag/v26.3"
+  }
+}

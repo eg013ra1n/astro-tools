@@ -1,0 +1,10 @@
+# Tags a tool can use. `featured` ones are shown as filters above the map.
+# Free, Open source and Paid are added automatically from `pricing` and `open_source`.
+deep-sky: { name: Deep sky, featured: true }
+planetary: { name: Planetary, featured: true }
+automation: { name: Automation, featured: true }
+live-stacking: { name: Live stacking, featured: false }
+plugin: { name: Plugin, featured: false }
+star-removal: { name: Star removal, featured: false }
+collimation: { name: Collimation, featured: false }
+mosaics: { name: Mosaics, featured: false }

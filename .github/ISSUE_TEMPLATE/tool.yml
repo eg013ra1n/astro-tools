@@ -1,0 +1,21 @@
+name: Suggest a tool
+description: Tell us about astronomy software that is missing here
+title: 'Add: '
+body:
+  - type: input
+    id: name
+    attributes: { label: Name }
+    validations: { required: true }
+  - type: input
+    id: website
+    attributes: { label: Official website or repository, placeholder: 'https://' }
+    validations: { required: true }
+  - type: dropdown
+    id: step
+    attributes:
+      label: What is it for?
+      options: [Plan, Capture, Guide, Solve, Organize, Stack, Process, Something else]
+    validations: { required: true }
+  - type: textarea
+    id: notes
+    attributes: { label: Why is it useful?, description: 'Systems it runs on, price, good tutorials. Leave it empty if you are not sure.' }

@@ -1,0 +1,80 @@
+---
+// The ship around every page: search and filters on top, the dial and the map on the left, the page itself in the panel.
+// Every page is complete without JavaScript. With it, links inside the atlas swap only the panel while the map flies.
+import '@fontsource-variable/jost/wght.css';
+import '../styles/tokens.css';
+import '../styles/site.css';
+import { loadCatalog, REPO } from '../lib/catalog';
+import { toolsIn } from '../lib/atlas';
+/** `view` is what the panel holds, `category` the galaxy that the plain list on the left opens. */
+interface Props { title: string; description: string; view: 'start' | 'galaxy' | 'tool' | 'group' | 'lost'; category?: string; tool?: string }
+const { title, description, view, category, tool } = Astro.props;
+const { categories, tools, filters } = await loadCatalog();
+const canonical = new URL(Astro.url.pathname, Astro.site);
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="color-scheme" content="dark" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonical} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="/atlas.json" as="fetch" crossorigin="anonymous" />
+    <script is:inline>document.documentElement.classList.add('js')</script>
+  </head>
+  <body data-view={view}>
+    <a class="skip" href="#panel">Skip to the text</a>
+    <header>
+      <form class="find js-only" role="search" action="/">
+        <label for="q">Find a tool</label>
+        <input id="q" name="q" type="search" placeholder="Name, job or system" autocomplete="off" spellcheck="false" enterkeyhint="search" />
+      </form>
+      <p class="find no-js"><a href="/">Atlas of astronomy software</a></p>
+      <div id="keys" class="js-only">
+        {filters.map((f) => (
+          <div role="group" aria-label={f.name}>
+            {f.options.map((o) => <button type="button" data-key={f.key} data-value={o.id} aria-pressed="false">{o.name}</button>)}
+          </div>
+        ))}
+      </div>
+    </header>
+    <div id="stage">
+      <canvas id="map" class="js-only" aria-hidden="true"></canvas>
+      <nav id="dial" aria-label="Atlas">
+        <canvas id="hole" class="js-only" aria-hidden="true"></canvas>
+        <svg id="orbits" class="js-only"></svg>
+        <a id="home" class="js-only" href="/" aria-label="All galaxies" title="All galaxies"></a>
+        <ul id="list">
+          {categories.map((c) => (
+            <li>
+              <a href={`/${c.id}/`} aria-current={!tool && c.id === category ? 'page' : undefined}>{c.data.name}</a>
+              {c.id === category && <ul>{toolsIn(tools, c).map((t) => <li><a href={`/${t.id}/`} aria-current={t.id === tool ? 'page' : undefined}>{t.data.name}</a></li>)}</ul>}
+            </li>
+          ))}
+        </ul>
+      </nav>
+      <button type="button" id="open" class="js-only" aria-expanded="false" aria-controls="dial">Open the map</button>
+      <button type="button" id="close" class="js-only" aria-label="Close the map">
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 4l12 12M16 4L4 16"></path></svg>
+      </button>
+    </div>
+    <main id="panel" tabindex="-1">
+      <slot />
+      <footer>
+        <a href={`${REPO}/blob/main/CONTRIBUTING.md`}>Add or correct a tool</a>
+        <a href="https://artfrom.space">artfrom.space</a>
+      </footer>
+    </main>
+    <p id="status" class="unseen" role="status"></p>
+    <script>
+      import '../scripts/app';
+    </script>
+  </body>
+</html>

@@ -1,0 +1,6 @@
+---
+// A date. The browser turns it into "3 months ago", so it stays true however old the page is.
+interface Props { date: Date | string }
+const date = new Date(Astro.props.date);
+---
+<time datetime={date.toISOString().slice(0, 10)} data-ago>{date.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })}</time>

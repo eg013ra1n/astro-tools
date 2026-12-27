@@ -1,0 +1,21 @@
+---
+import When from '../components/When.astro';
+import Shell from '../layouts/Shell.astro';
+import { loadCatalog } from '../lib/catalog';
+const { tools, categories, releases } = await loadCatalog();
+const fresh = tools.filter((t) => releases[t.id]).sort((a, b) => releases[b.id].date.localeCompare(releases[a.id].date)).slice(0, 8);
+---
+<Shell title="Atlas of astronomy software" description="Astronomy software by the job it does: planning, capture, guiding, plate solving, stacking and processing. Downloads, documentation, source code and videos." view="start">
+  <div class="hello">
+    <h1 tabindex="-1">Atlas of astronomy software</h1>
+    <p class="js-only">Pick a galaxy to fly in.</p>
+  </div>
+  <section class="news">
+    <h2>New versions</h2>
+    <ul>{fresh.map((t) => <li><a href={`/${t.id}/`} data-tool={t.id}><b>{t.data.name} {releases[t.id].version}</b> <small><When date={releases[t.id].date} /></small></a></li>)}</ul>
+  </section>
+  <section class="no-js">
+    <h2>Galaxies</h2>
+    <ul class="links">{categories.map((c) => <li><a href={`/${c.id}/`}>{c.data.name}</a> <small>{c.data.about}</small></li>)}</ul>
+  </section>
+</Shell>

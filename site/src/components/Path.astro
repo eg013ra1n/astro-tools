@@ -1,0 +1,6 @@
+---
+// Where this page is: the levels above it.
+interface Props { steps: [name: string, href: string][] }
+const { steps } = Astro.props;
+---
+<nav class="path" aria-label="Levels above"><ol>{[['All galaxies', '/'] as const, ...steps].map(([name, href]) => <li><a href={href}>{name}</a></li>)}</ol></nav>
