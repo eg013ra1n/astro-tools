@@ -54,16 +54,6 @@ With JavaScript, a click on an internal link swaps only the text while the map a
 
 `.github/workflows/site.yml` checks each pull request. It publishes `main` to GitHub Pages after every push and once a day, so new releases appear by themselves. `.github/workflows/links.yml` checks the links every Monday, opens an issue when one is dead and closes it when all work again.
 
-### First time
-
-1. Push this repository to `eg013ra1n/astro-tools`, public. If you pick another name, change `REPO` in `site/src/lib/catalog.ts`.
-2. In Settings, Pages, set Source to "GitHub Actions".
-3. On the same page, set the custom domain to `tools.artfrom.space`.
-4. In the DNS of `artfrom.space`, add a CNAME record: `tools` to `eg013ra1n.github.io`. In Cloudflare, set it to "DNS only" until GitHub has issued the certificate.
-5. In Actions, run the Site workflow, then turn on "Enforce HTTPS".
-
-The site works only at the root of a domain. It will look broken at `eg013ra1n.github.io/astro-tools/` before the domain is connected.
-
 GitHub turns off scheduled workflows in a public repository after 60 days without activity. If versions stop updating, turn the Site and Links workflows on again in the Actions tab.
 
 ## License
