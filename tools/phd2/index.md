@@ -60,7 +60,7 @@ features:
   - name: "Star-Cross Tool"
     about: "Tests whether the mount moves as it should"
     url: https://openphdguiding.org/man-dev/Tools.htm
-verified: 2026-12-27
+verified: 2026-12-29
 ---
 
 PHD2 watches a guide star and sends small corrections to the mount. The name comes from "push here dummy", and basic guiding really is that short. The Guiding Assistant measures your mount and suggests settings.

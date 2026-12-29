@@ -85,7 +85,7 @@ modules:
         about: "Removes the stars with a neural network"
         kind: add-on
         url: https://www.rc-astro.com/software/sxt/
-verified: 2026-12-27
+verified: 2026-12-29
 ---
 
 PixInsight covers the whole path from raw frames to the finished picture with hundreds of tools and scripts. It takes time to learn. Many specialised tools, such as BlurXTerminator, are made as PixInsight modules.

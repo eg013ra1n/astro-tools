@@ -162,7 +162,8 @@ aside h2 { margin-top: 26px; }
 .text img, .shot { max-width: 100%; height: auto; border-radius: 10px; }
 .shot { display: block; margin-top: 24px; }
 .text table { display: block; overflow-x: auto; table-layout: auto; }
-.text :is(th, td) { padding: 6px 14px 6px 0; border-top: 1px solid var(--seam); }
+.text thead { display: table-header-group; } .text tbody { display: table-row-group; } .text tr { display: table-row; }
+.text table :is(th, td) { width: auto; padding: 6px 24px 6px 0; border-top: 1px solid var(--seam); }
 .text blockquote { margin: 12px 0 0; padding-left: 16px; border-left: 2px solid var(--edge); }
 code { padding: 1px 5px; border-radius: 4px; background: var(--hull-raised); font: 15px ui-monospace, monospace; overflow-wrap: anywhere; }
 pre { overflow-x: auto; padding: 12px 14px; border-radius: 8px; background: var(--hull-raised); }

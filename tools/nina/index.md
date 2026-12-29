@@ -366,7 +366,7 @@ modules:
         about: "Avoids targets hidden by things overhead"
         kind: add-on
         url: https://github.com/astro-roro/Maximum-Horizon
-verified: 2026-12-27
+verified: 2026-12-29
 ---
 
 N.I.N.A. stands for Nighttime Imaging 'N' Astronomy. It runs the camera, mount, focuser, filter wheel and rotator, and its Advanced Sequencer can carry a whole night without supervision. Plugins extend it further.

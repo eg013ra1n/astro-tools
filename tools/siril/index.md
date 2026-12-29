@@ -192,7 +192,7 @@ modules:
       - name: "Satellite Trail Removal"
         about: "Removes satellite trails"
         kind: add-on
-verified: 2026-12-27
+verified: 2026-12-29
 ---
 
 Siril takes the raw frames from your camera, calibrates them with darks, flats and bias, aligns them and stacks them into one image. The same program then handles background extraction, color calibration and stretching.
