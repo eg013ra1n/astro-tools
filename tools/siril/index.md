@@ -17,8 +17,21 @@ links:
   source: https://gitlab.com/free-astro/siril
 repo: gitlab:free-astro/siril
 videos:
-  - title: "Siril on YouTube"
-    url: https://www.youtube.com/@Siril
+  - title: "Siril 1.4 beginner tutorial: from raw to finished"
+    url: https://www.youtube.com/watch?v=KMED8_sWu5c
+    by: "Deep Space Astro"
+    minutes: 31
+    year: 2025
+  - title: "Preprocessing on autopilot, without sorting files"
+    url: https://www.youtube.com/watch?v=80LwMI-WEJE
+    by: "Deep Space Astro"
+    minutes: 16
+    year: 2026
+  - title: "Siril masterclass for smart scopes and larger rigs"
+    url: https://www.youtube.com/watch?v=xLparHWwnaQ
+    by: "Cuiv, The Lazy Geek"
+    minutes: 95
+    year: 2026
 alternatives: [deepskystacker, pixinsight, astro-pixel-processor]
 works_with: [graxpert, starnet]
 features:
@@ -184,10 +197,55 @@ verified: 2026-12-27
 
 Siril takes the raw frames from your camera, calibrates them with darks, flats and bias, aligns them and stacks them into one image. The same program then handles background extraction, color calibration and stretching.
 
+## Install
+
+Plan for at least 8 GB of memory. An SSD makes stacking many times faster than a hard disk.
+
+- **Windows 8.1 or later:** run the installer from the [download page](https://siril.org/download/). Without administrator rights, take the portable version, unpack it and start `siril.exe` in its `bin` folder. Leave every file where it is, or Siril will not start.
+- **macOS 13 or later:** there are two disk images, one for Intel and one for Apple Silicon. Open yours and drag Siril to Applications. `brew install siril` works too.
+- **Ubuntu and Linux Mint:** use the developers' package source, `ppa:lock042/siril`. The version in the distribution can be old.
+- **Other Linux systems:** download the AppImage and make it executable with `chmod +x`.
+
 ## Start here
 
-1. Sort your files into folders named `lights`, `darks`, `flats` and `biases`.
-2. Set the folder that holds them as the working directory.
-3. Run the preprocessing script that matches your camera.
+These steps are for raw frames from a color camera.
 
-The [official tutorials](https://siril.org/tutorials/) cover each step.
+1. Make four folders named `biases`, `darks`, `flats` and `lights`, and sort your raw files into them. Put nothing else there, not even JPEGs.
+2. Press the home button and open the folder that holds these four.
+3. Press Scripts and run `OSC_preprocessing`. It calibrates, aligns and stacks the frames.
+4. Open the file whose name starts with `result_`. It looks dark, and that is normal: switch the view at the bottom to AutoStretch.
+5. Go on in the Image Processing menu: remove the gradient, calibrate the color, then stretch.
+
+The [first steps tutorial](https://siril.org/tutorials/first-steps/) shows this with pictures.
+
+## Common problems
+
+### The script is not in the menu
+
+Open the preferences with Ctrl+P, remove all script paths, apply and restart Siril. More scripts are under "Get Scripts" in the main menu.
+
+### I have no flats or darks
+
+The official scripts expect a full set. Look under "Get Scripts" for one that fits the files you have.
+
+### The exported picture is almost black
+
+The screen shows a stretched preview, but the export holds the real values. Set the view to Linear, stretch the image itself with the tools in Image Processing, and export it then.
+
+### Siril finds no stars when it aligns the frames
+
+Open Dynamic PSF and change the settings until it finds at least 20 stars. Then start the registration again. If the stars are trails, the tracking is the problem.
+
+### Plate solving fails
+
+Solve the image before you stretch it. Check the pixel size and the focal length, and count in a reducer or a Barlow lens.
+
+### The colors are purple
+
+Siril probably read the color pattern of the sensor wrong. Look for a warning in the console and set the Bayer pattern in the preferences.
+
+### Siril is very slow or cannot save files
+
+Antivirus software can block it, so add Siril to the allowed programs. Close the browser, and keep at least 2 GB of memory free for mono frames and 4 GB for color.
+
+The [official FAQ](https://siril.org/faq/) answers more questions.

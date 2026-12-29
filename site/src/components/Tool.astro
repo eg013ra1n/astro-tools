@@ -61,7 +61,7 @@ const related = ([['Similar tools', t.alternatives], ['Works well with', t.works
         {t.tags.length > 0 && <><dt>Made for</dt><dd data-pagefind-ignore>{t.tags.map((g, i) => <>{i > 0 && ', '}<a href={`/?q=${encodeURIComponent(tagNames.get(g)!.toLowerCase())}`}>{tagNames.get(g)}</a></>)}</dd></>}
         <dt>Checked</dt><dd>{t.verified ? <When date={t.verified} /> : 'Details not confirmed yet'}</dd>
       </dl>
-      {t.videos.length > 0 && <section><h2>Videos</h2><ul class="links">{t.videos.map((v) => <li><a href={v.url}>{v.title}</a></li>)}</ul></section>}
+      {t.videos.length > 0 && <section><h2>Videos</h2><ul class="links videos">{t.videos.map((v) => <li><a href={v.url}>{v.title}</a>{(v.by || v.minutes || v.year) && <small>{[v.by, v.minutes && `${v.minutes} min`, v.year].filter(Boolean).join(', ')}</small>}</li>)}</ul></section>}
       {related.map(([title, ids]) => (
         <section data-pagefind-ignore>
           <h2>{title}</h2>

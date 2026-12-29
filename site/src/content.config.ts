@@ -73,7 +73,7 @@ const tools = defineCollection({
         forum: url.optional(),
       }),
       repo: z.string().regex(/^(github|gitlab):[\w.-]+\/[\w.-]+$/).optional(),
-      videos: z.array(z.strictObject({ title: z.string(), url })).default([]),
+      videos: z.array(z.strictObject({ title: z.string().max(70), url, by: z.string().optional(), minutes: z.number().int().positive().optional(), year: z.number().int().min(2005).optional() })).default([]),
       logo: image().optional(),
       screenshots: z.array(z.strictObject({ src: image(), alt: z.string() })).default([]),
       alternatives: z.array(z.string()).default([]),

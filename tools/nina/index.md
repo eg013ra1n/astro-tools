@@ -15,6 +15,22 @@ links:
   docs: https://nighttime-imaging.eu/docs/master/site/
   source: https://github.com/isbeorn/nina
 repo: github:isbeorn/nina
+videos:
+  - title: "Become a N.I.N.A. master, part 1"
+    url: https://www.youtube.com/watch?v=3FMqeQ-HYRo
+    by: "Cuiv, The Lazy Geek"
+    minutes: 73
+    year: 2025
+  - title: "The Advanced Sequencer, part 2 of the same guide"
+    url: https://www.youtube.com/watch?v=YSyV9gjv7Kg
+    by: "Cuiv, The Lazy Geek"
+    minutes: 77
+    year: 2025
+  - title: "As easy as 1-2-3: setup and basic workflow"
+    url: https://www.youtube.com/watch?v=mTe7ki5kqvA
+    by: "View into Space"
+    minutes: 29
+    year: 2023
 alternatives: [ekos, apt, sgpro, voyager]
 works_with: [phd2, astap, nixta, ascom]
 features:
@@ -355,9 +371,48 @@ verified: 2026-12-27
 
 N.I.N.A. stands for Nighttime Imaging 'N' Astronomy. It runs the camera, mount, focuser, filter wheel and rotator, and its Advanced Sequencer can carry a whole night without supervision. Plugins extend it further.
 
+## Install
+
+You need 64-bit Windows 10 or later, 3 GB of memory and 500 MB of disk space. With the pictures for the Sky Atlas it takes 3 GB of disk space.
+
+1. Install the [ASCOM Platform](https://ascom-standards.org) and the drivers of your camera, mount and focuser.
+2. Take the installer under "Releases" on the [download page](https://nighttime-imaging.eu/download/). Betas and nightly builds are for testing.
+3. Install a plate solver, such as ASTAP, so the mount can center targets. For guiding, add PHD2.
+
+N.I.N.A. talks to many cameras directly. Where it does, the manual prefers that to the ASCOM driver.
+
 ## Start here
 
-1. Install the drivers for your equipment and the ASCOM Platform.
-2. Connect each device on the Equipment tab.
-3. Set up a plate solver, such as ASTAP, so the mount can center targets.
-4. Pick a target in the Framing Assistant and send it to the sequencer.
+1. On the Equipment tab, choose your camera and press Connect. Do the same for the mount and the other devices.
+2. Open Options, then Equipment, and check the pixel size of the camera. DSLRs and some drivers do not report it.
+3. In Options, open Imaging and choose the folder for your pictures. FITS is a good format to keep.
+4. On the Imaging tab, turn on Star Analysis and take a test picture. Focus until the HFR value is as low as it gets: smaller stars mean better focus.
+5. In the sequencer, create a target. Enter the number of pictures, their length and type, turn on "Slew to Target" and press Start Sequence.
+
+The [quick start](https://nighttime-imaging.eu/docs/master/site/quickstart/equipment.html) shows each step with pictures.
+
+## Common problems
+
+### The camera is not in the list
+
+Press the refresh button next to the list. If the camera is still missing, install its driver and refresh again.
+
+### A driver stopped working after an update to version 3
+
+Version 3 runs on .NET 8, and some older ASCOM drivers fail there. The 64-bit program also cannot reach drivers that exist only in 32-bit form. Choose the ASCOM Device Hub in the device list and let it run the driver. The manual has [the steps](https://nighttime-imaging.eu/docs/master/site/troubleshooting/ascom_connection_issues.html).
+
+### The window is blank over a remote connection
+
+Without a connected display, Windows does not draw accelerated graphics. Turn off Options > General > Advanced > Hardware Acceleration and restart N.I.N.A.
+
+### Icons disappear or windows are drawn wrong
+
+An audio service called Nahimic causes this on some computers. Open `services.msc` and stop "Nahimic Service".
+
+### The installation stops halfway
+
+Antivirus software is the usual cause. The manual advises to switch it off for the installation. Turn it back on right after.
+
+### N.I.N.A. crashes
+
+Look for the log in `%LOCALAPPDATA%\NINA\Logs` and for the crash dump in `%LOCALAPPDATA%\NINA\CrashDump`. Add both when you ask for help.

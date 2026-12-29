@@ -27,14 +27,23 @@ links:
   source: https://gitlab.com/free-astro/siril
 repo: gitlab:free-astro/siril  # github:owner/name or gitlab:owner/name, shows the latest version
 videos:
-  - title: "Siril on YouTube"
-    url: https://www.youtube.com/@Siril
+  - title: "Siril 1.4 beginner tutorial: from raw to finished"
+    url: https://www.youtube.com/watch?v=KMED8_sWu5c
+    by: "Deep Space Astro"     # optional, like the next two
+    minutes: 31
+    year: 2025
 alternatives: [deepskystacker] # folder names of other tools
 works_with: [graxpert]
 verified: 2026-12-27           # the day you checked the facts on the official site
 ---
 
-A few sentences: what it does, who it suits, how to start.
+A few sentences: what it does and who it suits.
+
+## Install
+
+## Start here
+
+## Common problems
 ```
 
 Pictures and a forum link are optional. Put the files in the same folder and add:
