@@ -36,7 +36,7 @@ videos:
     by: "astrophotocologne"
     minutes: 9
     year: 2024
-works_with: [siril, pixinsight]
+works_with: [siril]
 features:
   - name: "Background extraction"
     about: "Removes gradients by hand, automatically or with a neural network"
@@ -72,13 +72,9 @@ The neural networks are not in the download. GraXpert asks to fetch them the fir
 ## In other programs
 
 - **[Siril](/siril/):** set the path to GraXpert in Preferences, Miscellaneous. Then get the script GraXpert-AI in the Scripts menu.
-- **[PixInsight](/pixinsight/):** GraXpert can be called from there as well. Run the AI method once in GraXpert itself first, so that it downloads its network.
+- **[PixInsight](/pixinsight/):** the plug-ins were withdrawn in 2026, because [PixInsight's rules](https://pixinsight.com/security/cpd-rules/) no longer allow signed plug-ins to run other programs on an image. Save the image as 32-bit FITS or XISF, open it in GraXpert, and load the result in PixInsight.
 
 ## Common problems
-
-### PixInsight says that no model is found
-
-Start GraXpert alone, open any picture, run the AI background extraction and confirm the download.
 
 ### "DLL load failed" on Windows 10
 

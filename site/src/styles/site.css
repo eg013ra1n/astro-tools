@@ -191,8 +191,8 @@ dd small { display: block; line-height: 1.35; }
 .plugs a { display: block; }
 .note { margin-top: 4px; color: var(--ink-soft); }
 .set { margin-top: 20px; }
-.set li { display: grid; grid-template-columns: minmax(150px, .8fr) 1.5fr 104px; gap: 4px 24px; align-items: baseline; padding: 11px 0; border-top: 1px solid var(--seam); scroll-margin: 90px; }
-.set b { font-size: 18px; font-weight: 600; }
+.set li { display: grid; grid-template-columns: minmax(150px, 1fr) 1.4fr 104px; gap: 4px 24px; align-items: baseline; padding: 11px 0; border-top: 1px solid var(--seam); scroll-margin: 90px; }
+.set b { font-size: 18px; font-weight: 600; overflow-wrap: anywhere; }
 .set b a { text-decoration: none; }
 .set b a:hover { text-decoration: underline; }
 .set small { display: block; }
